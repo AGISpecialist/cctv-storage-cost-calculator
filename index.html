@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estimate CCTV recording storage, recommended HDD and NVR/DVR size, and installation cost in BDT.">
+  <title>CCTV Storage &amp; Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>CCTV Storage &amp; Cost Calculator</h1>
+      <p>Estimate how much hard-disk space your cameras need, which recorder
+         size fits, and what the installation may cost in BDT.</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card" aria-labelledby="inputs-heading">
+      <h2 id="inputs-heading">Your setup</h2>
+      <form id="calcForm" novalidate>
+        <div class="field">
+          <label for="cameraCount">Number of cameras</label>
+          <input type="number" id="cameraCount" min="1" max="512" step="1" value="4" required>
+        </div>
+
+        <div class="field">
+          <label for="preset">Camera resolution / bitrate preset</label>
+          <select id="preset">
+            <option value="2">720p (HD) — approx. 2 Mbps per camera</option>
+            <option value="4" selected>1080p (Full HD) — approx. 4 Mbps per camera</option>
+            <option value="6">4MP — approx. 6 Mbps per camera</option>
+            <option value="12">4K / 8MP — approx. 12 Mbps per camera</option>
+            <option value="custom">Custom bitrate</option>
+          </select>
+        </div>
+
+        <div class="field" id="customBitrateField" hidden>
+          <label for="customBitrate">Custom bitrate per camera (Mbps)</label>
+          <input type="number" id="customBitrate" min="0.1" max="100" step="0.1" value="4">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="hoursPerDay">Recording hours per day</label>
+            <input type="number" id="hoursPerDay" min="1" max="24" step="1" value="24" required>
+          </div>
+          <div class="field">
+            <label for="retentionDays">Keep recordings for (days)</label>
+            <input type="number" id="retentionDays" min="1" max="365" step="1" value="30" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="motionPercent">Motion-recording activity (%)</label>
+          <input type="number" id="motionPercent" min="1" max="100" step="1" value="100" required>
+          <p class="hint">100% = continuous recording. Lower this if cameras
+             record only on motion and the scene is usually quiet.</p>
+        </div>
+
+        <div class="field">
+          <label for="cableMetres">Total cable needed (metres)</label>
+          <input type="number" id="cableMetres" min="0" step="1" value="100" required>
+        </div>
+
+        <h3>Prices (BDT)</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="cameraPrice">Price per camera (৳)</label>
+            <input type="number" id="cameraPrice" min="0" step="1" value="3500" required>
+          </div>
+          <div class="field">
+            <label for="cablePrice">Cable price per metre (৳)</label>
+            <input type="number" id="cablePrice" min="0" step="1" value="40" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="hddPrice">Hard disk (HDD) price (৳)</label>
+            <input type="number" id="hddPrice" min="0" step="1" value="6500" required>
+          </div>
+          <div class="field">
+            <label for="installPrice">Installation per camera (৳)</label>
+            <input type="number" id="installPrice" min="0" step="1" value="500" required>
+          </div>
+        </div>
+        <p class="hint">The prices above are editable starting examples, not
+           quotations. Enter your local market prices for a realistic estimate.</p>
+
+        <p class="error" id="errorBox" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="card results" aria-labelledby="results-heading" aria-live="polite">
+      <h2 id="results-heading">Estimate</h2>
+      <dl class="result-list">
+        <div><dt>Total bitrate</dt><dd id="resBitrate">—</dd></div>
+        <div><dt>Storage per day</dt><dd id="resPerDay">—</dd></div>
+        <div><dt>Storage needed (total)</dt><dd id="resStorage">—</dd></div>
+        <div><dt>Recommended HDD</dt><dd id="resHdd">—</dd></div>
+        <div><dt>Recommended NVR/DVR</dt><dd id="resRecorder">—</dd></div>
+      </dl>
+
+      <h3>Estimated cost</h3>
+      <table class="cost-table">
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Calculation</th><th scope="col" class="num">Amount</th></tr>
+        </thead>
+        <tbody id="costBody"></tbody>
+        <tfoot>
+          <tr><th scope="row" colspan="2">Estimated total</th><td class="num" id="costTotal">—</td></tr>
+        </tfoot>
+      </table>
+
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong> Storage and cost figures are estimates
+        only. Actual bitrate varies with scene activity, compression
+        (H.264/H.265), frame rate and recorder settings, and market prices
+        change. Always confirm with your installer before buying equipment.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built by Mohammad Abu Jafar ·
+        <a href="https://github.com/AGISpecialist">github.com/AGISpecialist</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
